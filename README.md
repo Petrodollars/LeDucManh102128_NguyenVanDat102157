@@ -214,4 +214,20 @@ Hoặc chạy cả 3 cùng lúc bằng Docker Compose (khuyến nghị vì gần
 docker compose up --build
 ```
 
+### Docker trên Windows
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build -d
+docker compose ps
+```
+
+Sau khi chạy, truy cập:
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:4000/api/health
+- Auth: http://localhost:5000/api/health
+
+Ba container sử dụng cùng `JWT_SECRET` trong Compose. Dữ liệu `backend/data/news.json` được lưu bằng named volume `backend-data`, nên không mất khi container được rebuild.
+
 Bước này chỉ nhằm xác nhận cả 3 service chạy được và giao tiếp đúng trước khi tiến hành các mốc deploy ở mục 6.
